@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1000" height="270" viewBox="0 0 1000 270">
-<defs><radialGradient id="g" cx="1" cy="0" r="0.8"><stop offset="0" stop-color="#dc143c" stop-opacity="0.22"/><stop offset="1" stop-color="#dc143c" stop-opacity="0"/></radialGradient></defs>
+<defs><radialGradient id="g" cx="1" cy="0" r="0.8"><stop offset="0" stop-color="#c98a55" stop-opacity="0.22"/><stop offset="1" stop-color="#c98a55" stop-opacity="0"/></radialGradient></defs>
 <style>
 .m{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;font-size:15px}
 .l{opacity:0;animation:in .4s ease-out forwards}
@@ -7,14 +7,14 @@
 .a{animation-delay:.3s}.b{animation-delay:.8s}.c{animation-delay:1.5s}.d{animation-delay:2s}.e{animation-delay:2.7s}
 .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.p{fill:#ff1f4b}.t{fill:#f2e9eb}.o{fill:#a8949a}.k{fill:#dc143c}
+.p{fill:#f0b57a}.t{fill:#f3ece4}.o{fill:#a8988a}.k{fill:#c98a55}
 </style>
-<rect x="0.75" y="0.75" width="998.5" height="268.5" rx="14" fill="#0a0a0c" stroke="#dc143c" stroke-opacity="0.7" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="998.5" height="268.5" rx="14" fill="#0d0a08" stroke="#c98a55" stroke-opacity="0.7" stroke-width="1.5"/>
 <rect x="1.5" y="1.5" width="997" height="268" rx="13" fill="url(#g)"/>
-<rect x="1.5" y="1.5" width="997" height="37" rx="13" fill="#0e0709"/>
-<rect x="1.5" y="38" width="997" height="1" fill="#dc143c" fill-opacity="0.35"/>
-<circle cx="24" cy="20" r="6" fill="#ff1f4b"/><circle cx="44" cy="20" r="6" fill="#dc143c" fill-opacity="0.7"/><circle cx="64" cy="20" r="6" fill="#8b0a1e"/>
-<text x="500" y="25" text-anchor="middle" class="m" fill="#a8949a" style="font-size:13px">bash — about-me</text>
+<rect x="1.5" y="1.5" width="997" height="37" rx="13" fill="#100c09"/>
+<rect x="1.5" y="38" width="997" height="1" fill="#c98a55" fill-opacity="0.35"/>
+<circle cx="24" cy="20" r="6" fill="#f0b57a"/><circle cx="44" cy="20" r="6" fill="#c98a55" fill-opacity="0.7"/><circle cx="64" cy="20" r="6" fill="#7a4a2a"/>
+<text x="500" y="25" text-anchor="middle" class="m" fill="#a8988a" style="font-size:13px">bash — about-me</text>
 <g class="m">
 <text x="28" y="74" class="l a"><tspan class="p">❯ </tspan><tspan class="t">cat profile.yml</tspan></text>
 <text x="28" y="100" class="l b"><tspan class="k">role:    </tspan><tspan class="t">CS student @ AUL</tspan><tspan class="o">  ·  technical support by day</tspan></text>
@@ -24,5 +24,5 @@
 <text x="28" y="208" class="l d"><tspan class="p">● </tspan><tspan class="t">michel.service</tspan><tspan class="o"> — </tspan><tspan class="p">active (running)</tspan><tspan class="o">  building ErrandMate (JavaFX + MySQL)</tspan></text>
 <text x="28" y="242" class="l e"><tspan class="p">❯ </tspan></text>
 </g>
-<g class="l e"><rect class="blink" x="46" y="228" width="10" height="19" fill="#ff1f4b"/></g>
+<g class="l e"><rect class="blink" x="46" y="228" width="10" height="19" fill="#f0b57a"/></g>
 </svg>
