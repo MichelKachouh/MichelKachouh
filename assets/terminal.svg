@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1000" height="270" viewBox="0 0 1000 270">
+<style>
+.m{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;font-size:15px}
+.l{opacity:0;animation:in .4s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.a{animation-delay:.3s}.b{animation-delay:.8s}.c{animation-delay:1.5s}.d{animation-delay:2s}.e{animation-delay:2.7s}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.p{fill:#ff2d55}.t{fill:#e8e8ee}.o{fill:#9a9aa6}.k{fill:#dc143c}.ok{fill:#28c840}
+</style>
+<rect x="0.5" y="0.5" width="999" height="269" rx="14" fill="#0d0d10" stroke="#dc143c" stroke-opacity="0.35"/>
+<rect x="1" y="1" width="998" height="38" rx="13" fill="#131317"/>
+<rect x="1" y="38" width="998" height="1" fill="#26262d"/>
+<circle cx="24" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="64" cy="20" r="6" fill="#28c840"/>
+<text x="500" y="25" text-anchor="middle" class="m" fill="#7c7c88" style="font-size:13px">bash — about-me</text>
+<g class="m" xml:space="preserve">
+<text x="28" y="74" class="l a"><tspan class="p">❯ </tspan><tspan class="t">cat profile.yml</tspan></text>
+<text x="28" y="100" class="l b"><tspan class="k">role:    </tspan><tspan class="t">CS student @ AUL</tspan><tspan class="o">  ·  technical support by day</tspan></text>
+<text x="28" y="124" class="l b"><tspan class="k">focus:   </tspan><tspan class="t">Linux · nginx · servers · automation → cloud</tspan></text>
+<text x="28" y="148" class="l b"><tspan class="k">code:    </tspan><tspan class="t">Java · JavaScript · TypeScript · SQL</tspan></text>
+<text x="28" y="182" class="l c"><tspan class="p">❯ </tspan><tspan class="t">systemctl status michel</tspan></text>
+<text x="28" y="208" class="l d"><tspan class="ok">● </tspan><tspan class="t">michel.service</tspan><tspan class="o"> — </tspan><tspan class="ok">active (running)</tspan><tspan class="o">  building ErrandMate (JavaFX + MySQL)</tspan></text>
+<text x="28" y="242" class="l e"><tspan class="p">❯ </tspan></text>
+</g>
+<g class="l e"><rect class="blink" x="46" y="228" width="10" height="19" fill="#ff2d55"/></g>
+</svg>
