@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b0e"/><stop offset="1" stop-color="#16070b"/></linearGradient>
+<radialGradient id="glow" cx="0.82" cy="0.5" r="0.5"><stop offset="0" stop-color="#dc143c" stop-opacity="0.32"/><stop offset="1" stop-color="#dc143c" stop-opacity="0"/></radialGradient>
+<linearGradient id="nm" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#ffd3dc"/><stop offset="1" stop-color="#ff2d55"/></linearGradient>
+<linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#dc143c" stop-opacity="0"/><stop offset="0.5" stop-color="#ff2d55"/><stop offset="1" stop-color="#dc143c" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#dc143c" stroke-opacity="0.08"/></pattern>
+<clipPath id="card"><rect width="1000" height="300" rx="16"/></clipPath>
+<clipPath id="typed"><rect x="60" y="66" height="32" width="0"><animate attributeName="width" from="0" to="150" begin="0.3s" dur="0.9s" fill="freeze"/></rect></clipPath>
+</defs>
+<style>
+.m{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace}
+.s{font-family:'Segoe UI',Inter,-apple-system,Helvetica,Arial,sans-serif}
+.up{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.d1{animation-delay:1.2s}.d2{animation-delay:1.5s}.d3{animation-delay:1.8s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.spin{transform-origin:830px 160px;animation:spin 24s linear infinite}
+.spin2{transform-origin:830px 160px;animation:spin 36s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{transform-origin:46px 258px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.6)}}
+.scan{animation:scan 5s linear infinite}
+@keyframes scan{from{transform:translateY(40px)}to{transform:translateY(300px)}}
+</style>
+<g clip-path="url(#card)">
+<rect width="1000" height="300" fill="url(#bg)"/>
+<rect width="1000" height="300" fill="url(#grid)"/>
+<rect width="1000" height="300" fill="url(#glow)"/>
+<rect class="scan" x="0" y="0" width="1000" height="2" fill="url(#ln)" opacity="0.35"/>
+<rect width="1000" height="40" fill="#0f0f13"/>
+<rect y="40" width="1000" height="1" fill="#26262d"/>
+<circle cx="26" cy="20" r="6" fill="#ff5f57"/><circle cx="46" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/>
+<text x="500" y="25" text-anchor="middle" class="m" font-size="13" fill="#7c7c88">michel@lebanon: ~</text>
+<text x="36" y="89" class="m" font-size="20" fill="#ff2d55">❯</text>
+<g clip-path="url(#typed)"><text x="62" y="89" class="m" font-size="20" fill="#e8e8ee">whoami</text></g>
+<rect class="blink" x="140" y="72" width="11" height="22" fill="#ff2d55"/>
+<text x="34" y="168" class="s up d1" font-size="66" font-weight="800" letter-spacing="-1.5" fill="url(#nm)">Michel Kachouh</text>
+<text x="38" y="210" class="m up d2" font-size="17" fill="#b9b9c4">CS Student @ AUL <tspan fill="#dc143c">/</tspan> Technical Support <tspan fill="#dc143c">/</tspan> DevOps &amp; Cloud</text>
+<g class="up d3">
+<circle class="pulse" cx="46" cy="258" r="5" fill="#ff2d55"/>
+<text x="62" y="263" class="m" font-size="14" fill="#8e8e9a">status: <tspan fill="#e8e8ee">building ErrandMate</tspan> · <tspan fill="#e8e8ee">breaking &amp; fixing Linux servers</tspan></text>
+</g>
+<g opacity="0.9">
+<circle cx="830" cy="160" r="96" fill="none" stroke="#dc143c" stroke-opacity="0.25"/>
+<circle class="spin" cx="830" cy="160" r="96" fill="none" stroke="#ff2d55" stroke-width="2" stroke-dasharray="70 534" stroke-linecap="round"/>
+<circle class="spin2" cx="830" cy="160" r="74" fill="none" stroke="#dc143c" stroke-opacity="0.55" stroke-dasharray="4 10"/>
+<circle cx="830" cy="160" r="52" fill="#120609" stroke="#dc143c" stroke-opacity="0.6"/>
+<text x="830" y="174" text-anchor="middle" class="m" font-size="38" font-weight="700" fill="#ff2d55">MK</text>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="999" height="299" rx="16" fill="none" stroke="#dc143c" stroke-opacity="0.35"/>
+</svg>
