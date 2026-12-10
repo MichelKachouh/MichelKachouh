@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="150" viewBox="0 0 1000 150">
-<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#3d0611"/><stop offset="0.5" stop-color="#8b0a1e"/><stop offset="1" stop-color="#dc143c"/></linearGradient>
-<linearGradient id="w2" x1="0" x2="1"><stop offset="0" stop-color="#dc143c"/><stop offset="1" stop-color="#3d0611"/></linearGradient></defs>
+<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#2e1c12"/><stop offset="0.5" stop-color="#7a4a2a"/><stop offset="1" stop-color="#c98a55"/></linearGradient>
+<linearGradient id="w2" x1="0" x2="1"><stop offset="0" stop-color="#c98a55"/><stop offset="1" stop-color="#2e1c12"/></linearGradient></defs>
 <style>.m{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace}
 .a{animation:a 8s ease-in-out infinite alternate}.b{animation:a 11s ease-in-out infinite alternate-reverse}
 @keyframes a{from{transform:translateX(0)}to{transform:translateX(-120px)}}
 .blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}</style>
-<text x="500" y="34" text-anchor="middle" class="m" font-size="14" fill="#a8949a">thanks for stopping by <tspan fill="#ff1f4b">— michel</tspan><tspan class="blink" fill="#ff1f4b">_</tspan></text>
+<text x="500" y="34" text-anchor="middle" class="m" font-size="14" fill="#a8988a">thanks for stopping by <tspan fill="#f0b57a">— michel</tspan><tspan class="blink" fill="#f0b57a">_</tspan></text>
 <path class="b" opacity="0.5" fill="url(#w2)" d="M0 100 C 120 70 240 70 360 95 S 600 125 720 95 S 960 65 1120 95 V150 H0 Z"/>
 <path class="a" fill="url(#w)" d="M0 110 C 140 85 260 130 400 108 S 640 80 780 108 S 1000 132 1120 105 V150 H0 Z"/>
 </svg>
