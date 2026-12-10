@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="56" viewBox="0 0 1000 56">
 <defs>
-<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#dc143c" stop-opacity="0"/><stop offset="1" stop-color="#dc143c"/></linearGradient>
-<linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#dc143c"/><stop offset="1" stop-color="#dc143c" stop-opacity="0"/></linearGradient>
+<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#c98a55" stop-opacity="0"/><stop offset="1" stop-color="#c98a55"/></linearGradient>
+<linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#c98a55"/><stop offset="1" stop-color="#c98a55" stop-opacity="0"/></linearGradient>
 </defs>
 <style>.m{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace}.g{transform-origin:500px 28px;animation:g 1s cubic-bezier(.2,.8,.2,1) both}@keyframes g{from{transform:scaleX(0)}}</style>
 <g class="g"><rect x="60" y="27" width="348" height="1.5" fill="url(#l)"/>
 <rect x="592" y="27" width="348" height="1.5" fill="url(#r)"/></g>
-<rect x="428" y="12" width="144" height="32" rx="16" fill="#12060a" stroke="#dc143c" stroke-width="1.2"/>
-<path d="M446 28 l5 -5 l5 5 l-5 5 z" fill="#ff1f4b"/>
-<text x="508" y="33" text-anchor="middle" class="m" font-size="15" font-weight="700" letter-spacing="3" fill="#f2e9eb">ACTIVITY</text>
+<rect x="428" y="12" width="144" height="32" rx="16" fill="#150f0a" stroke="#c98a55" stroke-width="1.2"/>
+<path d="M446 28 l5 -5 l5 5 l-5 5 z" fill="#f0b57a"/>
+<text x="508" y="33" text-anchor="middle" class="m" font-size="15" font-weight="700" letter-spacing="3" fill="#f3ece4">ACTIVITY</text>
 </svg>
