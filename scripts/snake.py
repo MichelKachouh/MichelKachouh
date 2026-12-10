@@ -1,10 +1,11 @@
 """Growing crimson contribution snake.
 
 Reads the user's contribution calendar from the GitHub GraphQL API and writes
-two animated SVGs (dark and light). The snake sweeps the grid column by column,
-never leaves it, and grows by one segment for every day with contributions.
+two animated SVGs (dark and light). The snake darts from food to food on a
+random, restless route, never leaves the grid, and grows by one segment for
+every day with contributions.
 """
-import json, os, sys, urllib.request
+import json, os, random, sys, urllib.request
 
 USER = os.environ.get("GH_USER", "MichelKachouh")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -12,7 +13,7 @@ OUT = os.environ.get("OUT_DIR", "dist")
 
 CELL, GAP, PAD = 12, 3, 10
 STEP = CELL + GAP
-DT = 0.07            # seconds per move
+DT = 0.04            # seconds per move
 START_LEN = 3        # segments the snake starts with
 HOLD = 25            # extra steps at the end before the loop restarts
 
@@ -45,7 +46,39 @@ def mix(a, b, t):
     return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
 
 
-def build(weeks, theme):
+def hunt(cells, rng):
+    """Restless route: dart at a random nearby food, zig-zag on the way, take
+    random detours, never leave the grid and never turn straight back."""
+    food = {p for p, lvl in cells.items() if lvl is not None}
+    nbrs = lambda p: [q for q in ((p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1))
+                      if q in cells]
+    dist = lambda a, b: abs(a[0] - b[0]) + abs(a[1] - b[1])
+    cur = rng.choice(list(cells))
+    path, prev = [cur], None
+    while food:
+        near = sorted(food, key=lambda f: dist(cur, f))[:4]
+        target = rng.choice(near)
+        guard = 0
+        while cur != target and guard < 400:
+            guard += 1
+            opts = [q for q in nbrs(cur) if q != prev]
+            closer = [q for q in opts if dist(q, target) < dist(cur, target)]
+            if closer and rng.random() > 0.18:
+                nxt = rng.choice(closer)
+            else:
+                nxt = rng.choice(opts or nbrs(cur))
+            prev, cur = cur, nxt
+            path.append(cur)
+            food.discard(cur)
+        food.discard(cur)
+    for _ in range(rng.randint(12, 24)):  # a last restless wander
+        opts = [q for q in nbrs(cur) if q != prev] or nbrs(cur)
+        prev, cur = cur, rng.choice(opts)
+        path.append(cur)
+    return path
+
+
+def build(weeks, theme, rng):
     th = THEMES[theme]
     cells = {}  # (col,row) -> level or None
     for c, w in enumerate(weeks):
@@ -53,14 +86,15 @@ def build(weeks, theme):
             cells[(c, d["weekday"])] = LEVEL.get(d["contributionLevel"])
     cols = len(weeks)
 
-    # serpentine path that stays on the grid
-    path = []
-    for c in range(cols):
-        rows = range(7) if c % 2 == 0 else range(6, -1, -1)
-        path += [(c, r) for r in rows if (c, r) in cells]
+    path = hunt(cells, rng)
     n = len(path)
 
-    foods = [i for i, p in enumerate(path) if cells[p] is not None]
+    # a food is eaten the first time the head lands on it
+    seen, foods = set(), []
+    for i, p in enumerate(path):
+        if cells[p] is not None and p not in seen:
+            seen.add(p)
+            foods.append(i)
     total_steps = n + START_LEN + len(foods) + HOLD
     T = total_steps * DT
     pct = lambda step: f"{min(step / total_steps * 100, 100):.4f}%"
@@ -69,7 +103,7 @@ def build(weeks, theme):
     H = PAD * 2 + 7 * STEP - GAP
     xy = lambda p: (PAD + p[0] * STEP, PAD + p[1] * STEP)
 
-    css = [f".s{{animation:mv {T:.2f}s step-end infinite}}"]
+    css = []
     # shared movement keyframes: position of the head at every step
     kf = []
     for i in range(n):
@@ -119,9 +153,10 @@ def build(weeks, theme):
 def main():
     weeks = fetch()
     os.makedirs(OUT, exist_ok=True)
+    seed = random.randrange(1 << 30)  # same route for both themes, new route every run
     for theme in THEMES:
         with open(os.path.join(OUT, f"snake-{theme}.svg"), "w") as f:
-            f.write(build(weeks, theme))
+            f.write(build(weeks, theme, random.Random(seed)))
     print("wrote", os.listdir(OUT))
 
 
