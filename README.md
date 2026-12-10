@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/michel-kachouh/"><img src="https://img.shields.io/badge/LinkedIn-michel--kachouh-dc143c?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=3d0611" alt="LinkedIn" /></a>
-  <a href="https://github.com/MichelKachouh/?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositories-dc143c?style=for-the-badge&logo=github&logoColor=white&labelColor=3d0611" alt="Repositories" /></a>
-  <img src="https://komarev.com/ghpvc/?username=MichelKachouh&style=for-the-badge&color=dc143c&label=PROFILE+VIEWS" alt="Profile views" />
+  <a href="https://www.linkedin.com/in/michel-kachouh/"><img src="https://img.shields.io/badge/LinkedIn-michel--kachouh-c98a55?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=2e1c12" alt="LinkedIn" /></a>
+  <a href="https://github.com/MichelKachouh/?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositories-c98a55?style=for-the-badge&logo=github&logoColor=white&labelColor=2e1c12" alt="Repositories" /></a>
+  <img src="https://komarev.com/ghpvc/?username=MichelKachouh&style=for-the-badge&color=c98a55&label=PROFILE+VIEWS" alt="Profile views" />
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 
 <p align="center"><img src="./assets/title-activity.svg" width="100%" alt="Activity" /></p>
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=MichelKachouh&background=0A0A0C&border=DC143C&stroke=3D0611&ring=DC143C&fire=FF1F4B&currStreakNum=FF1F4B&sideNums=F2E9EB&currStreakLabel=DC143C&sideLabels=DC143C&dates=A8949A&card_width=980&border_radius=14" width="100%" alt="Contribution streak" />
+  <img src="https://streak-stats.demolab.com?user=MichelKachouh&background=0d0a08&border=c98a55&stroke=2e1c12&ring=c98a55&fire=f0b57a&currStreakNum=f0b57a&sideNums=f3ece4&currStreakLabel=c98a55&sideLabels=c98a55&dates=a8988a&card_width=980&border_radius=14" width="100%" alt="Contribution streak" />
 </p>
 
 <p align="center">
