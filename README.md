@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/michel-kachouh/"><img src="https://img.shields.io/badge/LinkedIn-michel--kachouh-c98a55?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=2e1c12" alt="LinkedIn" /></a>
+  <a href="https://my-101.netlify.app"><img src="https://img.shields.io/badge/Portfolio-my--101.netlify.app-c98a55?style=for-the-badge&logo=netlify&logoColor=white&labelColor=2e1c12" alt="Portfolio" /></a>
   <a href="https://github.com/MichelKachouh?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositories-c98a55?style=for-the-badge&logo=github&logoColor=white&labelColor=2e1c12" alt="Repositories" /></a>
   <img src="https://komarev.com/ghpvc/?username=MichelKachouh&style=for-the-badge&color=c98a55&label=PROFILE+VIEWS" alt="Profile views" />
 </p>
