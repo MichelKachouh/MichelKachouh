@@ -46,7 +46,7 @@
 <text x="38" y="210" class="m up d2" font-size="17" fill="#e6d6c6">CS Student @ AUL <tspan fill="#f0b57a">/</tspan> Technical Support <tspan fill="#f0b57a">/</tspan> DevOps &amp; Cloud</text>
 <g class="up d3">
 <circle class="pulse" cx="46" cy="258" r="5" fill="#f0b57a"/>
-<text x="62" y="263" class="m" font-size="14" fill="#c98a55">status: <tspan fill="#f3ece4">building ErrandMate</tspan> <tspan fill="#c98a55">·</tspan> <tspan fill="#f3ece4">breaking &amp; fixing Linux servers</tspan></text>
+<text x="62" y="263" class="m" font-size="14" fill="#c98a55">status: <tspan fill="#f3ece4">shipping Ultron and clausewise</tspan> <tspan fill="#c98a55">·</tspan> <tspan fill="#f3ece4">breaking &amp; fixing Linux servers</tspan></text>
 </g>
 <g>
 <circle cx="830" cy="160" r="110" fill="#c98a55" fill-opacity="0.06"/>

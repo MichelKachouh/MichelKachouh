@@ -9,10 +9,10 @@
 <rect x="1" y="1" width="488" height="178" rx="14" fill="url(#bg)" stroke="#c98a55" stroke-opacity="0.75" stroke-width="1.5"/>
 <rect x="1" y="1" width="488" height="178" rx="14" fill="url(#gl)"/>
 <rect x="1" y="24" width="4" height="132" rx="2" fill="url(#bar)"/>
-<text x="34" y="30" class="m" font-size="12" letter-spacing="2" fill="#c98a55">PROJECT 02</text>
+<text x="34" y="30" class="m" font-size="12" letter-spacing="2" fill="#c98a55">PROJECT 04</text>
 <text x="34" y="60" class="s" font-size="23" font-weight="700" fill="#f3ece4">culina-recipes</text>
 <g transform="translate(446 22)"><circle r="15" fill="#2e1c12" stroke="#c98a55"/><path d="M-5 5 L5 -5 M-3 -5 H5 V3" stroke="#f0b57a" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-<text x="34" y="86" class="s" font-size="14" fill="#a8988a">Recipe web app built in TypeScript.</text>
-<rect x="34.0" y="138" width="98.0" height="24" rx="12" fill="#2e1c12" stroke="#c98a55" stroke-opacity="0.8"/><text x="83.0" y="154.5" text-anchor="middle" class="m" font-size="12" fill="#f6dcc2">TypeScript</text>
+<text x="34" y="86" class="s" font-size="14" fill="#a8988a">Offline-first recipe app with a cooking mode.</text>
+<rect x="34.0" y="138" width="98.0" height="24" rx="12" fill="#2e1c12" stroke="#c98a55" stroke-opacity="0.8"/><text x="83.0" y="154.5" text-anchor="middle" class="m" font-size="12" fill="#f6dcc2">TypeScript</text><rect x="140.0" y="138" width="61.0" height="24" rx="12" fill="#2e1c12" stroke="#c98a55" stroke-opacity="0.8"/><text x="170.5" y="154.5" text-anchor="middle" class="m" font-size="12" fill="#f6dcc2">React</text><rect x="209.0" y="138" width="54.0" height="24" rx="12" fill="#2e1c12" stroke="#c98a55" stroke-opacity="0.8"/><text x="236.0" y="154.5" text-anchor="middle" class="m" font-size="12" fill="#f6dcc2">Vite</text>
 </g>
 </svg>
