@@ -15,12 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-dark.svg?palette=github-dark&color_snake=#f0b57a&color_dots=#161b22,#2e1c12,#7a4a2a,#c98a55,#f0b57a
-            dist/snake-light.svg?color_snake=#c98a55&color_dots=#ebedf0,#f3dcc4,#e0a878,#c98a55,#7a4a2a
+      - uses: actions/checkout@v4
+
+      - name: Build the snake from the real contribution calendar
+        run: python scripts/snake.py
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
