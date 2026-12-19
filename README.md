@@ -36,7 +36,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MichelKachouh/MichelKachouh/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MichelKachouh/MichelKachouh/output/snake-light.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MichelKachouh/MichelKachouh/output/snake.svg" />
     <img src="https://raw.githubusercontent.com/MichelKachouh/MichelKachouh/output/snake-dark.svg" width="100%" alt="Contribution snake" />
   </picture>
 </p>
