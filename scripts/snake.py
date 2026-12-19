@@ -17,11 +17,15 @@ DT = 0.04            # seconds per move
 START_LEN = 3        # segments the snake starts with
 HOLD = 25            # extra steps at the end before the loop restarts
 
+CAPTION_H = 34       # room under the grid for the live stats
+
+# Same copper palette as the rest of the profile. The dark levels are kept bright
+# enough to read against the grid (the stock snk colours vanished into it).
 THEMES = {
-    "dark": {"empty": "#161b22", "levels": ["#3d0611", "#8b0a1e", "#dc143c", "#ff1f4b"],
-             "head": "#ffe3e9", "tail": "#ff1f4b"},
-    "light": {"empty": "#ebedf0", "levels": ["#ffc2cc", "#ff6b81", "#dc143c", "#8b0a1e"],
-              "head": "#5c0614", "tail": "#dc143c"},
+    "dark": {"empty": "#161b22", "levels": ["#7a4a2a", "#a8693b", "#c98a55", "#f0b57a"],
+             "head": "#ffe3c4", "tail": "#c98a55", "text": "#c9d1d9", "muted": "#8b949e", "bar": "#c98a55"},
+    "light": {"empty": "#ebedf0", "levels": ["#f3dcc4", "#e0a878", "#c98a55", "#7a4a2a"],
+              "head": "#4a2a14", "tail": "#c98a55", "text": "#24292f", "muted": "#57606a", "bar": "#c98a55"},
 }
 LEVEL = {"FIRST_QUARTILE": 0, "SECOND_QUARTILE": 1, "THIRD_QUARTILE": 2, "FOURTH_QUARTILE": 3}
 
@@ -29,8 +33,8 @@ LEVEL = {"FIRST_QUARTILE": 0, "SECOND_QUARTILE": 1, "THIRD_QUARTILE": 2, "FOURTH
 def fetch():
     if os.environ.get("FAKE_DATA"):
         return json.load(open(os.environ["FAKE_DATA"]))
-    q = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{
-      weeks{contributionDays{weekday contributionLevel}}}}}}"""
+    q = """query($u:String!){user(login:$u){contributionsCollection{totalCommitContributions
+      contributionCalendar{totalContributions weeks{contributionDays{weekday contributionLevel contributionCount}}}}}}"""
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": q, "variables": {"u": USER}}).encode(),
@@ -38,7 +42,7 @@ def fetch():
     data = json.load(urllib.request.urlopen(req))
     if "errors" in data:
         sys.exit(f"GraphQL error: {data['errors']}")
-    return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    return data["data"]["user"]["contributionsCollection"]
 
 
 def mix(a, b, t):
@@ -78,8 +82,15 @@ def hunt(cells, rng):
     return path
 
 
-def build(weeks, theme, rng):
+def build(collection, theme, rng):
     th = THEMES[theme]
+    cal = collection["contributionCalendar"]
+    weeks = cal["weeks"]
+    days = [d for w in weeks for d in w["contributionDays"]]
+    active = sum(1 for d in days if d["contributionCount"] > 0)
+    best = max((d["contributionCount"] for d in days), default=0)
+    stats = (f'{cal["totalContributions"]} contributions  ·  {collection["totalCommitContributions"]} commits'
+             f'  ·  {active} active days  ·  best day {best}')
     cells = {}  # (col,row) -> level or None
     for c, w in enumerate(weeks):
         for d in w["contributionDays"]:
@@ -100,7 +111,8 @@ def build(weeks, theme, rng):
     pct = lambda step: f"{min(step / total_steps * 100, 100):.4f}%"
 
     W = PAD * 2 + cols * STEP - GAP
-    H = PAD * 2 + 7 * STEP - GAP
+    GRID_H = PAD * 2 + 7 * STEP - GAP
+    H = GRID_H + CAPTION_H
     xy = lambda p: (PAD + p[0] * STEP, PAD + p[1] * STEP)
 
     css = []
@@ -146,17 +158,28 @@ def build(weeks, theme, rng):
         body.append(f'<rect x="{off}" y="{off}" width="{size}" height="{size}" rx="{4 if s == 0 else 3}" '
                     f'fill="{fill}" opacity="0" style="animation:{",".join(anims)}"/>')
 
+    # live caption: real totals from the API plus a bar that fills as the snake eats
+    bar_w = W - PAD * 2
+    bar_kf = ["0%{width:0}"] + [f"{pct(i)}{{width:{(k + 1) / max(len(foods), 1) * bar_w:.1f}px}}" for k, i in enumerate(foods)]
+    css.append("@keyframes bar{" + "".join(bar_kf) + f"100%{{width:{bar_w}px}}}}")
+    cy = GRID_H + 6
+    caption = (f'<text x="{PAD}" y="{cy + 12}" font-family="ui-monospace,Consolas,monospace" font-size="12" '
+               f'fill="{th["text"]}">{stats}</text>'
+               f'<rect x="{PAD}" y="{cy + 20}" width="{bar_w}" height="3" rx="1.5" fill="{th["empty"]}"/>'
+               f'<rect x="{PAD}" y="{cy + 20}" width="0" height="3" rx="1.5" fill="{th["bar"]}" '
+               f'style="animation:bar {T:.2f}s step-end infinite"/>')
+
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-            f'<style>{"".join(css)}</style>{"".join(grid)}{"".join(body)}</svg>')
+            f'<style>{"".join(css)}</style>{"".join(grid)}{"".join(body)}{caption}</svg>')
 
 
 def main():
-    weeks = fetch()
+    collection = fetch()
     os.makedirs(OUT, exist_ok=True)
     seed = random.randrange(1 << 30)  # same route for both themes, new route every run
     for theme in THEMES:
-        with open(os.path.join(OUT, f"snake-{theme}.svg"), "w") as f:
-            f.write(build(weeks, theme, random.Random(seed)))
+        with open(os.path.join(OUT, f"snake-{theme}.svg"), "w", encoding="utf-8") as f:
+            f.write(build(collection, theme, random.Random(seed)))
     print("wrote", os.listdir(OUT))
 
 
